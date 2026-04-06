@@ -7,6 +7,9 @@ import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import re.edu.dto.ApiResponse;
+import re.edu.dto.InstructorDto;
+import re.edu.dto.ResponeInstructorDto;
 import re.edu.service.InstructorService;
 
 @RestController
@@ -16,10 +19,19 @@ public class InstructorController {
     private final InstructorService instructorService;
 
     @GetMapping
-    public ResponseEntity<?> getInstructorByPaginate(
-            @PageableDefault(page = 0, size = 5, sort = {"id"}, direction = Sort.Direction.ASC) Pageable pageable
-            ){
-        return new ResponseEntity<>(instructorService.getInstructorByPaginate(pageable), HttpStatus.OK);
+    public ResponseEntity<ApiResponse<ResponeInstructorDto<InstructorDto>>> getAllByPage(
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "5") int size
+            @PageableDefault(page = 0, size = 2, sort = "id", direction = Sort.Direction.ASC) Pageable pageable
+    ) {
+        ResponeInstructorDto<InstructorDto> data = instructorService.getInstructorByPaginate(pageable);
+
+        ApiResponse<ResponeInstructorDto<InstructorDto>> response = ApiResponse.<ResponeInstructorDto<InstructorDto>>builder()
+                .status(200)
+                .message("Lấy danh sách thành công.")
+                .data(data)
+                .build();
+        return ResponseEntity.ok(response);
     }
 
 //    @GetMapping("/sort")

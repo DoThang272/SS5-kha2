@@ -21,13 +21,14 @@ public class CourseService {
         return courseRepository.findAll(pageable);
     }
 
-    public List<Courses> getAllCourseBySort(String sortBy, String direction){
-        Sort sort;
-        if(direction.equalsIgnoreCase("asc")){
-            sort = Sort.by(sortBy).ascending();
-        }else {
-            sort = Sort.by(sortBy).descending();
-        }
-        return courseRepository.findAll(sort);
-    }
+
+//    public List<Courses> getAllCourseBySort(String sortBy, String direction){
+//        Sort sort;
+//        if(direction.equalsIgnoreCase("asc")){
+//            sort = Sort.by(sortBy).ascending();
+//        }else {
+//            sort = Sort.by(sortBy).descending();
+//        }
+//        return courseRepository.findAll(sort);
+//    }
 }

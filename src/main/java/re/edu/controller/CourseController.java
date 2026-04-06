@@ -12,6 +12,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import re.edu.dto.ApiResponse;
+import re.edu.dto.InstructorDto;
+import re.edu.dto.ResponeInstructorDto;
 import re.edu.enity.Courses;
 import re.edu.service.CourseService;
 
@@ -21,14 +24,7 @@ import re.edu.service.CourseService;
 public class CourseController {
     private final CourseService courseService;
 
-    @GetMapping
-    public ResponseEntity<?> getAllByPage(
-//            @RequestParam(defaultValue = "0") int page,
-//            @RequestParam(defaultValue = "5") int size
-            @PageableDefault(page = 0, size = 2, sort = "id", direction = Sort.Direction.ASC) Pageable pageable
-            ){
-        return new ResponseEntity<>(courseService.getAllCourseByPage(pageable), HttpStatus.OK);
-    }
+
 //
 //    @RequestMapping("/sort")
 //    public ResponseEntity<?> getAllBySort(

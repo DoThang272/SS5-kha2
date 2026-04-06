@@ -6,6 +6,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import re.edu.dto.InstructorDto;
+import re.edu.dto.ResponeInstructorDto;
 import re.edu.enity.Instructor;
 import re.edu.repository.IInstructorsRepository;
 
@@ -16,9 +18,12 @@ import java.util.List;
 public class InstructorService {
     private final IInstructorsRepository instructorsRepository;
 
-    public Page<Instructor> getInstructorByPaginate(Pageable pageable){
-        return instructorsRepository.findAll(pageable);
+    public ResponeInstructorDto<InstructorDto> getInstructorByPaginate(Pageable pageable){
+        Page<InstructorDto> pageData =  instructorsRepository.getAllInstructorDTO(pageable);
+        return ResponeInstructorDto.fromPage(pageData);
     }
+
+//    public Page<ResponeInstructorDto> instructorResponseDto =
 
 //    public List<Instructor> getInstructorBySort(String field, String order){
 //        Sort sort ;
