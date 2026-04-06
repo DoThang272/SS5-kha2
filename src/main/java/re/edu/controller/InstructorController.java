@@ -1,0 +1,32 @@
+package re.edu.controller;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import re.edu.service.InstructorService;
+
+@RestController
+@RequestMapping("/api/v1/instructors")
+@RequiredArgsConstructor
+public class InstructorController {
+    private final InstructorService instructorService;
+
+    @GetMapping
+    public ResponseEntity<?> getInstructorByPaginate(
+            @PageableDefault(page = 0, size = 5, sort = {"id"}, direction = Sort.Direction.ASC) Pageable pageable
+            ){
+        return new ResponseEntity<>(instructorService.getInstructorByPaginate(pageable), HttpStatus.OK);
+    }
+
+//    @GetMapping("/sort")
+//    public ResponseEntity<?> getInstructorBySort(
+//            @RequestParam(defaultValue = "id") String field,
+//            @RequestParam(defaultValue = "ASC") String order
+//    ){
+//        return  new ResponseEntity<>(instructorService.getInstructorBySort(field, order), HttpStatus.OK);
+//    }
+}
